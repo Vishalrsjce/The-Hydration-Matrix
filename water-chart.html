@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Consumption Chart with Animation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f9ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            font-size: 18px;
+        }
+
+        td {
+            background-color: #f9f9f9;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #e6f0ff;
+        }
+
+        tr:hover td {
+            background-color: #d1e7ff;
+        }
+
+        .header {
+            text-align: center;
+            font-size: 24px;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .glass-container {
+            width: 80px;
+            height: 200px;
+            border: 3px solid #007bff;
+            border-radius: 8px;
+            position: relative;
+            margin: 10px auto;
+            overflow: hidden;
+            background-color: #e6f0ff;
+        }
+
+        .water-level {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #00bfff;
+            height: 0%; /* Start at 0% height (empty) */
+            transition: height 1s ease-out; /* Animate the water level */
+        }
+
+        /* Apply the image to the water container */
+        .glass-container {
+            background-image: url('water-in-human-body.png'); /* Path to your image */
+            background-size: cover;
+            background-position: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">Water Consumption Chart with Animation</div>
+
+    <table id="waterTable">
+        <thead>
+            <tr>
+                <th>Time of Day</th>
+                <th>Amount of Water (mL)</th>
+                <th>Reason</th>
+                <th>Water Animation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Upon waking (6-8 AM)</td>
+                <td>500 mL</td>
+                <td>Kickstart metabolism, rehydrate after sleeping.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="25"></div></div></td>
+            </tr>
+            <tr>
+                <td>Mid-morning (9-11 AM)</td>
+                <td>300 mL</td>
+                <td>Keep hydration levels steady after breakfast.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="15"></div></div></td>
+            </tr>
+            <tr>
+                <td>Before Lunch (12 PM)</td>
+                <td>400 mL</td>
+                <td>Aid digestion and keep energy levels up.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="20"></div></div></td>
+            </tr>
+            <tr>
+                <td>Afternoon (1-3 PM)</td>
+                <td>400 mL</td>
+                <td>Maintain hydration, combat post-lunch dip.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="20"></div></div></td>
+            </tr>
+            <tr>
+                <td>Mid-afternoon (3-5 PM)</td>
+                <td>300 mL</td>
+                <td>Refresh and keep focus during the workday.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="15"></div></div></td>
+            </tr>
+            <tr>
+                <td>Before Dinner (6 PM)</td>
+                <td>400 mL</td>
+                <td>Prepare for digestion and ensure hydration.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="20"></div></div></td>
+            </tr>
+            <tr>
+                <td>Evening (7-9 PM)</td>
+                <td>400 mL</td>
+                <td>Keep hydration steady for evening activities, avoid too much right before bed.</td>
+                <td><div class="glass-container"><div class="water-level" data-height="20"></div></div></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Function to start the water fill animation
+        function startWaterAnimation() {
+            const waterLevels = document.querySelectorAll('.water-level');
+
+            waterLevels.forEach(waterDiv => {
+                const heightPercentage = waterDiv.getAttribute('data-height'); // Get height from data attribute
+                waterDiv.style.height = '0%'; // Start at 0% (empty)
+                
+                // Use a small timeout to ensure the transition starts after the initial load
+                setTimeout(() => {
+                    waterDiv.style.height = `${heightPercentage}%`; // Gradually fill the water
+                }, 100);
+            });
+        }
+
+        // Run the animation on page load
+        window.onload = startWaterAnimation;
+    </script>
+
+</body>
+</html>
